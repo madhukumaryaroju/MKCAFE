@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Cafe - Discover</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="theme-gourmet">
+    <div class="grain-overlay"></div>
+    <div class="app-container">
+        <!-- Sidebar for Desktop -->
+        <aside class="sidebar">
+            <h2 class="brand" style="margin-bottom: 50px; font-size: 1.5rem; letter-spacing: -0.5px;">MK<span
+                    style="color: var(--g-primary);">Cafe</span></h2>
+            <nav style="display: flex; flex-direction: column; gap: 8px;">
+                <a href="#" class="nav-item active" onclick="switchTab('home')"><i
+                        class="fas fa-home"></i><span>Home</span></a>
+                <a href="#" class="nav-item" onclick="switchTab('order')"><i class="fas fa-utensils"></i><span>Order
+                        Food</span></a>
+                <a href="#" class="nav-item-cart" onclick="toggleCart()"
+                    style="position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: var(--g-muted); text-decoration: none; font-weight: 500; border-radius: 12px; transition: 0.3s;">
+                    <i class="fas fa-shopping-cart"></i><span>My Cart</span>
+                    <span id="cart-count-badge"
+                        style="background: var(--g-primary); color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; position: absolute; right: 15px;">1</span>
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('tracking')"><i class="fas fa-clock"></i><span>My
+                        Orders</span></a>
+                <a href="#" class="nav-item" onclick="switchTab('profile')"><i class="fas fa-user"></i><span>My
+                        Profile</span></a>
+            </nav>
+            <div style="margin-top: auto; padding-top: 20px;">
+                <button onclick="Auth.logout()" class="btn-ghost"
+                    style="width: 100%; justify-content: flex-start; border: none; padding: 15px 20px; background: rgba(255,255,255,0.03); border-radius: 12px; color: var(--g-muted);">
+                    <i class="fas fa-power-off" style="margin-right: 12px;"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="content-area">
+            <header
+                style="padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 800;">
+                <div
+                    style="display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.03); padding: 8px 18px; border-radius: 50px; border: 1px solid var(--g-border);">
+                    <i class="fas fa-map-marker-alt" style="color: var(--g-muted);"></i>
+                    <select
+                        style="background: transparent; border: none; color: white; font-size: 0.85rem; outline: none; cursor: pointer;">
+                        <option>Rome, NY 10001</option>
+                        <option>San Francisco, CA</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1; margin: 0 40px; position: relative;" class="desktop-only">
+                    <i class="fas fa-search"
+                        style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--g-muted); font-size: 0.9rem;"></i>
+                    <input type="text" placeholder="Search..." class="search-bar"
+                        style="width: 100%; padding: 10px 15px 10px 45px; border-radius: 50px; font-size: 0.9rem; outline: none;">
+                </div>
+
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <i class="fas fa-comment-alt" style="color: var(--g-muted); cursor: pointer;"></i>
+                    <i class="fas fa-bell" style="color: var(--g-muted); cursor: pointer; position: relative;">
+                        <span
+                            style="position: absolute; top: -5px; right: -5px; width: 6px; height: 6px; background: var(--g-primary); border-radius: 50%;"></span>
+                    </i>
+                    <i class="fas fa-heart" style="color: var(--g-muted); cursor: pointer;"></i>
+                    <div
+                        style="width: 35px; height: 35px; border-radius: 50%; background: var(--g-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; cursor: pointer;">
+                        M</div>
+                </div>
+            </header>
+
+            <main id="page-content" style="padding: 30px;">
+                <!-- Home Section -->
+                <div id="home-view" class="view">
+                    <!-- Hero Banner -->
+                    <div class="hero-banner animate-fade"
+                        style="padding: 60px; border-radius: 35px; margin-bottom: 40px; min-height: 400px; display: flex; align-items: center;">
+                        <div class="hero-content" style="max-width: 500px; z-index: 2;">
+                            <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; font-weight: 800;">
+                                MK Cafe<br>Premium Taste
+                            </h1>
+                            <p style="color: var(--g-muted); font-size: 1rem; margin-bottom: 35px; line-height: 1.6;">
+                                Experience healthy organic dining delivered with ultra-speed and style.
+                            </p>
+                            <button class="btn-sage" onclick="switchTab('order')"
+                                style="background: var(--g-primary-grad); color: white; border: none; padding: 15px 35px; border-radius: 50px; font-size: 1rem; font-weight: 700; width: auto; box-shadow: 0 10px 20px var(--g-glow);">
+                                Explore Menu <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                            </button>
+                        </div>
+
+                        <!-- Floating Image Frame -->
+                        <div class="hero-visual-frame desktop-only">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+                                alt="Premium Burger"
+                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 25px;">
+                        <h3 style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;">Categories</h3>
+                        <a href="#"
+                            style="color: var(--g-primary); text-decoration: none; font-size: 0.9rem; font-weight: 600;">See
+                            all <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 5px;"></i></a>
+                    </div>
+
+                    <div class="categories-container animate-fade" style="margin-bottom: 40px; gap: 20px;">
+                        <div class="category-item active" onclick="renderFood('Burgers')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🍔</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Burgers</span>
+                        </div>
+                        <div class="category-item" onclick="renderFood('Pizza')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🍕</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Pizza</span>
+                        </div>
+                        <div class="category-item" onclick="renderFood('Salad')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🥗</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Salad</span>
+                        </div>
+                        <div class="category-item" onclick="renderFood('Sushi')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🍣</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Sushi</span>
+                        </div>
+                        <div class="category-item" onclick="renderFood('Dessert')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🍰</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Dessert</span>
+                        </div>
+                        <div class="category-item" onclick="renderFood('Healthy')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🥣</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Healthy</span>
+                        </div>
+                        <div class="category-item" onclick="renderFood('Drinks')"
+                            style="width: 80px; height: 80px; flex-direction: column; justify-content: center; border-radius: 18px;">
+                            <div style="font-size: 1.8rem; margin-bottom: 5px;">🍹</div>
+                            <span style="font-size: 0.75rem; font-weight: 600;">Drinks</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 0 0 25px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;">Curated
+                        for You</h3>
+                    <div id="food-list" class="food-grid" style="padding-bottom: 40px; gap: 25px;">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Shared Order/Tracking/Profile sections -->
+                <div id="order-view" class="view" style="display: none;">
+                    <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                        <div
+                            style="flex: 1; background: #f1f2f6; border-radius: 15px; padding: 12px 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-search" style="color: #a4b0be;"></i>
+                            <input type="text" id="foodSearch" placeholder="Search for flavors..."
+                                style="border: none; background: transparent; outline: none; width: 100%; font-size: 1rem;">
+                        </div>
+                    </div>
+                    <div id="full-food-list" class="food-grid" style="padding: 0;"></div>
+                </div>
+
+                <div id="tracking-view" class="view" style="display: none;">
+                    <h2 style="margin-bottom: 20px;">My Orders</h2>
+                    <div id="orders-list"></div>
+                </div>
+
+                <div id="profile-view" class="view" style="display: none; padding: 20px;">
+                    <h2 style="margin-bottom: 25px;">My Profile</h2>
+                    <div class="stat-card"
+                        style="display: flex; flex-direction: column; gap: 20px; align-items: center; padding: 30px;">
+                        <div
+                            style="width: 100px; height: 100px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 800; box-shadow: var(--shadow);">
+                            <span id="profile-initial">U</span>
+                        </div>
+
+                        <div style="width: 100%; display: flex; flex-direction: column; gap: 15px;">
+                            <div class="input-group">
+                                <input type="text" id="edit-name" placeholder=" ">
+                                <label for="edit-name">Full Name</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" id="edit-email" placeholder=" " disabled
+                                    style="background: #f8f9fa; opacity: 0.7;">
+                                <label for="edit-email">Email Address</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" id="edit-mobile" placeholder=" ">
+                                <label for="edit-mobile">Mobile Number</label>
+                            </div>
+                            <div class="input-group">
+                                <textarea id="edit-address" placeholder="Delivery Address"
+                                    style="width: 100%; padding: 12px; border: 2px solid #edeff2; border-radius: 12px; outline: none; font-family: inherit; resize: none; min-height: 80px;"></textarea>
+                            </div>
+                        </div>
+
+                        <button onclick="saveProfile()" class="btn btn-primary" style="width: 100%; padding: 15px;">Save
+                            Changes</button>
+                        <button onclick="Auth.logout()" class="btn"
+                            style="width: 100%; color: var(--primary); background: #ffeeee; padding: 12px;">Sign
+                            Out</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Bottom Navigation for Mobile -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="switchTab('home')"><i
+                    class="fas fa-home"></i><span>Home</span></a>
+            <a href="#" class="nav-item" onclick="switchTab('order')"><i
+                    class="fas fa-utensils"></i><span>Order</span></a>
+            <a href="#" class="nav-item" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i><span
+                    id="cart-badge" class="badge" style="display: none;">0</span><span>Cart</span></a>
+            <a href="#" class="nav-item" onclick="switchTab('tracking')"><i
+                    class="fas fa-box"></i><span>Orders</span></a>
+            <a href="#" class="nav-item" onclick="switchTab('profile')"><i
+                    class="fas fa-user"></i><span>Profile</span></a>
+        </nav>
+
+        <!-- Cart Drawer -->
+        <div id="cart-overlay" class="drawer-overlay" onclick="toggleCart()"></div>
+        <div id="cart-drawer" class="drawer">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2 style="font-size: 1.5rem;">Your Cart</h2>
+                <i class="fas fa-times" onclick="toggleCart()"
+                    style="font-size: 1.5rem; cursor: pointer; color: #a4b0be;"></i>
+            </div>
+            <div id="cart-items" style="flex: 1; overflow-y: auto;"></div>
+
+            <!-- Checkout Details Form -->
+            <div id="checkout-form" style="padding: 20px 0; border-top: 2px dashed #f1f2f6; margin-top: 10px;">
+                <h3 style="font-size: 1rem; margin-bottom: 15px; color: var(--secondary);">Delivery Details</h3>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <input type="text" id="checkout-name" placeholder=" " required>
+                    <label for="checkout-name">Full Name</label>
+                </div>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <input type="tel" id="checkout-mobile" placeholder=" " required>
+                    <label for="checkout-mobile">Mobile Number</label>
+                </div>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <textarea id="checkout-address" placeholder="Delivery Address"
+                        style="width: 100%; padding: 12px; border: 2px solid #edeff2; border-radius: 12px; outline: none; font-family: inherit; resize: none;"></textarea>
+                </div>
+            </div>
+
+            <div style="padding-top: 25px; border-top: 1px solid #f1f2f6;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: #747d8c;">
+                    <span>Subtotal</span>
+                    <span id="subtotal-val">$0.00</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 25px; font-weight: 800; font-size: 1.4rem;">
+                    <span>Total</span>
+                    <span id="total-val">$0.00</span>
+                </div>
+                <button onclick="placeOrder()" class="btn btn-primary"
+                    style="width: 100%; padding: 18px; border-radius: 18px; font-size: 1.1rem;">Confirm Order <i
+                        class="fas fa-check-circle"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Popup Modal (Swiggy Style) -->
+    <div id="rating-popup" class="drawer-overlay"
+        style="display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+        <div class="animate-fade"
+            style="background: var(--surface-light); width: 90%; max-width: 450px; padding: 40px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center; border: 1px solid var(--glass-border);">
+            <div
+                style="width: 80px; height: 80px; background: #fff9f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; font-size: 2.5rem; color: var(--accent);">
+                ⭐</div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 5px; color: var(--secondary);">Rate your experience</h2>
+            <p style="color: #a4b0be; font-size: 0.9rem; margin-bottom: 30px;">How was the food and delivery?</p>
+
+            <div class="star-rating" style="margin-bottom: 30px;">
+                <input type="radio" value="5" name="star" id="star5" onclick="setStars(5)"><label for="star5">★</label>
+                <input type="radio" value="4" name="star" id="star4" onclick="setStars(4)"><label for="star4">★</label>
+                <input type="radio" value="3" name="star" id="star3" onclick="setStars(3)"><label for="star3">★</label>
+                <input type="radio" value="2" name="star" id="star2" onclick="setStars(2)"><label for="star2">★</label>
+                <input type="radio" value="1" name="star" id="star1" onclick="setStars(1)"><label for="star1">★</label>
+            </div>
+
+            <textarea id="review-comment" placeholder="Tell us more about your order (optional)..."
+                style="width: 100%; height: 120px; padding: 15px; border-radius: 18px; border: 1px solid #edeff2; margin-bottom: 25px; outline: none; font-family: inherit; font-size: 0.95rem; background: var(--bg-light); color: var(--text-light); resize: none;"></textarea>
+
+            <div style="display: flex; gap: 12px;">
+                <button onclick="document.getElementById('rating-popup').style.display='none'" class="btn"
+                    style="flex: 1; background: #f1f2f6; color: #747d8c;">Skip</button>
+                <button onclick="submitRating(document.getElementById('rating-popup').dataset.orderId)"
+                    class="btn btn-primary" style="flex: 2; padding: 15px; border-radius: 15px;">Submit Review</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Floating Cart for Laptop -->
+    <div class="fab-cart" onclick="toggleCart()" id="fab-cart" style="display: none;">
+        <i class="fas fa-shopping-bag"></i>
+        <span id="cart-badge-fab" class="badge" style="display: none;">0</span>
+    </div>
+
+    <script>
+        function setStars(n) {
+            document.querySelectorAll('.star-rating label').forEach((l, i) => {
+                l.style.color = (4 - i) < n ? '#ffa502' : '#e0e0e0';
+            });
+            document.getElementById(`star${n}`).checked = true;
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            const target = document.getElementById(tab + '-view');
+            if (target) target.style.display = 'block';
+
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll(`[onclick="switchTab('${tab}')"]`).forEach(n => n.classList.add('active'));
+
+            if (tab === 'home' || tab === 'order') renderFood();
+            if (tab === 'tracking') renderTracking();
+            if (tab === 'profile') loadProfileData();
+        }
+        function toggleCart() {
+            document.getElementById('cart-overlay').classList.toggle('active');
+            document.getElementById('cart-drawer').classList.toggle('active');
+        }
+
+        function loadProfileData() {
+            const user = Auth.getUser();
+            if (user) {
+                document.getElementById('edit-name').value = user.name || '';
+                document.getElementById('edit-email').value = user.email || '';
+                document.getElementById('edit-mobile').value = user.mobile || '';
+                document.getElementById('edit-address').value = user.address || '';
+                document.getElementById('profile-initial').innerText = (user.name || 'U').charAt(0).toUpperCase();
+            }
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('edit-name').value;
+            const mobile = document.getElementById('edit-mobile').value;
+            const address = document.getElementById('edit-address').value;
+            Auth.updateProfile({ name, mobile, address });
+        }
+
+        // Handle food list target for search
+        const originalRenderFood = renderFood;
+        window.renderFood = function (category = 'All') {
+            const homeList = document.getElementById('food-list');
+            const fullList = document.getElementById('full-food-list');
+            const query = document.getElementById('foodSearch')?.value.toLowerCase() || '';
+            const foods = DB.get(CONFIG.FOOD_KEY);
+
+            // Toggle active category UI
+            if (window.event && window.event.currentTarget && window.event.currentTarget.classList.contains('category-item')) {
+                document.querySelectorAll('.category-item').forEach(c => c.classList.remove('active'));
+                window.event.currentTarget.classList.add('active');
+            }
+
+            const filtered = foods.filter(f => {
+                const matchesSearch = f.name.toLowerCase().includes(query);
+                const matchesCat = category === 'All' || f.category === category;
+                return matchesSearch && matchesCat;
+            });
+
+            const html = filtered.map(f => `
+                <div class="food-card animate-fade">
+                    <img src="${f.image}" alt="${f.name}">
+                    <div class="food-content" style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); line-height: 1.2;">${f.name}</h3>
+                            <span style="font-size: 0.85rem; color: var(--accent); background: hsla(45, 100%, 50%, 0.1); padding: 4px 8px; border-radius: 8px; font-weight: 700;"><i class="fas fa-star"></i> ${f.rating}</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;">${f.desc || 'Freshly prepared with premium ingredients and signature spices.'}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 2px;">Price</span>
+                                <span style="font-weight: 800; color: var(--primary); font-size: 1.25rem;">$${parseFloat(f.price).toFixed(2)}</span>
+                            </div>
+                            <button onclick="Cart.add(${f.id})" style="width: 45px; height: 45px; border-radius: 15px; border: none; background: var(--secondary); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: var(--shadow-sm);"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (homeList) homeList.innerHTML = html || '<p style="text-align:center; grid-column: 1/-1; padding: 40px; color: var(--text-muted);">No items found in this category.</p>';
+            if (fullList) fullList.innerHTML = html || '<p style="text-align:center; padding: 40px; color: var(--text-muted);">No items found.</p>';
+        };
+
+        function checkResponsive() {
+            const isDesktop = window.innerWidth > 768;
+            const fab = document.getElementById('fab-cart');
+            if (fab) fab.style.display = isDesktop ? 'flex' : 'none';
+        }
+
+        window.addEventListener('resize', checkResponsive);
+        document.addEventListener('DOMContentLoaded', () => {
+            checkResponsive();
+            loadProfileData();
+            renderFood();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Cafe - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="organic-theme">
+    <div class="split-login-container">
+        <!-- Admin Section -->
+        <article class="login-side admin-login-side animate-fade">
+            <div class="login-card">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🍃</div>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 5px;">Admin Master</h2>
+                    <p style="color: #6B8E6B; font-size: 0.85rem; font-weight: 500;">MK Cafe Management</p>
+                </div>
+
+                <form id="adminForm" class="organic-form">
+                    <div class="organic-input-group">
+                        <label>Admin Email</label>
+                        <input type="email" id="admin-email" placeholder="admin@mkcafe.com" required>
+                    </div>
+                    <div class="organic-input-group">
+                        <label>Secure Password</label>
+                        <input type="password" id="admin-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-sage" style="width: 100%; padding: 15px;">Enter Dashboard</button>
+                    <p style="text-align: center; font-size: 0.75rem; color: #888; margin-top: 20px;">
+                        <i class="fas fa-lock"></i> Authorized Personnel Only
+                    </p>
+                </form>
+            </div>
+        </article>
+
+        <!-- User Section -->
+        <article class="login-side user-login-side animate-fade">
+            <div class="login-card">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">☕</div>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 5px;">MK Cafe</h2>
+                    <p style="color: #8e9196; font-size: 0.85rem;">Savor the Premium Experience</p>
+                </div>
+
+                <form id="userForm">
+                    <div id="signup-fields" style="display: none;">
+                        <div class="organic-input-group">
+                            <label style="color: #8e9196;">Full Name</label>
+                            <input type="text" id="user-name" placeholder="Enter your name"
+                                style="background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.1); color: white;">
+                        </div>
+                    </div>
+                    <div class="organic-input-group">
+                        <label style="color: #8e9196;">Email Address</label>
+                        <input type="email" id="user-email" placeholder="hello@mkcafe.com" required
+                            style="background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.1); color: white;">
+                    </div>
+                    <div class="organic-input-group">
+                        <label style="color: #8e9196;">Password</label>
+                        <input type="password" id="user-password" placeholder="••••••••" required
+                            style="background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.1); color: white;">
+                    </div>
+
+                    <button type="submit" id="user-auth-btn"
+                        style="width: 100%; border: none; padding: 15px; border-radius: 12px; background: var(--g-primary-grad); color: white; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px var(--g-glow); margin-top: 10px;">Login
+                        Entrance</button>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p style="font-size: 0.85rem; color: #8e9196;">
+                            <span id="user-toggle-text">New to MK Cafe?</span>
+                            <a href="#" onclick="toggleUserAuth()" id="user-toggle-btn"
+                                style="color: var(--g-primary); font-weight: 600; text-decoration: none; margin-left: 5px;">Sign
+                                Up</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        let isSignup = false;
+
+        function toggleUserAuth() {
+            isSignup = !isSignup;
+            const signupFields = document.getElementById('signup-fields');
+            const btn = document.getElementById('user-auth-btn');
+            const toggleText = document.getElementById('user-toggle-text');
+            const toggleBtn = document.getElementById('user-toggle-btn');
+
+            if (isSignup) {
+                signupFields.style.display = 'block';
+                btn.innerText = 'Create Account';
+                toggleText.innerText = 'Already a connoisseur?';
+                toggleBtn.innerText = 'Login';
+            } else {
+                signupFields.style.display = 'none';
+                btn.innerText = 'Login Entrance';
+                toggleText.innerText = 'New to MK Cafe?';
+                toggleBtn.innerText = 'Sign Up';
+            }
+        }
+
+        // Admin Login Handler
+        document.getElementById('adminForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            if (typeof Auth !== 'undefined') Auth.login(email, password);
+        });
+
+        // User Login/Signup Handler
+        document.getElementById('userForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('user-email').value;
+            const password = document.getElementById('user-password').value;
+
+            if (isSignup) {
+                const name = document.getElementById('user-name').value;
+                if (!name) return;
+                if (typeof Auth !== 'undefined') Auth.signup({ email, password, name, role: 'user' });
+            } else {
+                if (typeof Auth !== 'undefined') Auth.login(email, password);
+            }
+        });
+    </script>
+</body>
+
+</html>

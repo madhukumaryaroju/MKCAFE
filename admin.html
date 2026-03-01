@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Cafe - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js"></script>
+</head>
+
+<body class="organic-theme admin-page">
+    <div class="grain-overlay"></div>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="hamburger-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2 class="brand" style="font-size: 1.2rem; margin: 0;">MK<span style="color: var(--sage);">Cafe</span></h2>
+        <div
+            style="width: 35px; height: 35px; border-radius: 50%; background: var(--sage); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">
+            M</div>
+    </div>
+
+    <div class="app-container" style="flex-direction: row; display: flex;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div style="padding: 30px 25px;">
+                <h2 class="brand" style="font-size: 1.8rem; color: var(--warm-brown); margin-bottom: 40px;">MK<span
+                        style="color: var(--sage);">Cafe</span></h2>
+                <nav style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="#" class="nav-item active" onclick="switchAdminTab('dash')">
+                        <i class="fas fa-th-large" style="width: 20px;"></i><span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchAdminTab('orders')">
+                        <i class="fas fa-shopping-bag" style="width: 20px;"></i><span>Orders</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchAdminTab('menu')">
+                        <i class="fas fa-utensils" style="width: 20px;"></i><span>Manage Menu</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchAdminTab('reviews')">
+                        <i class="fas fa-star" style="width: 20px;"></i><span>Reviews</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchAdminTab('customers')">
+                        <i class="fas fa-users" style="width: 20px;"></i><span>Customers</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchAdminTab('settings')">
+                        <i class="fas fa-cog" style="width: 20px;"></i><span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+            <div style="margin-top: auto; padding: 25px;">
+                <button onclick="Auth.logout()" class="btn-outline-olive"
+                    style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px;">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="content-area" style="flex: 1; min-width: 0;">
+            <header
+                style="padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 800;">
+                <div style="display: flex; align-items: center; gap: 20px; flex: 1;">
+                    <div style="position: relative; max-width: 400px; width: 100%;" class="desktop-only">
+                        <i class="fas fa-search"
+                            style="position: absolute; left: 15px; top: 12px; color: #aaa; font-size: 0.9rem;"></i>
+                        <input type="text" placeholder="Search orders, menu..."
+                            style="width: 100%; padding: 10px 15px 10px 45px; border-radius: 12px; border: 1.5px solid #eee; background: white; outline: none; font-size: 0.9rem;">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <button onclick="UI.toggleTheme()" class="btn-ghost"
+                        style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-ghost"
+                        style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 0; position: relative;">
+                        <i class="fas fa-bell"></i>
+                        <span
+                            style="position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; background: #ff4757; border-radius: 50%; border: 2px solid white;"></span>
+                    </button>
+                    <div style="display: flex; align-items: center; gap: 12px; padding-left: 10px; border-left: 1.5px solid #eee; cursor: pointer;"
+                        class="desktop-only" onclick="toggleProfileMenu()">
+                        <div style="text-align: right;">
+                            <p id="admin-name-display"
+                                style="font-size: 0.85rem; font-weight: 700; color: var(--warm-brown); line-height: 1;">
+                                Admin User</p>
+                            <span style="font-size: 0.7rem; color: var(--sage); font-weight: 600;">Super Admin</span>
+                        </div>
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: var(--sage); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 4px 10px var(--sage-glow); position: relative;">
+                            M
+                            <!-- Quick Signout Dropdown -->
+                            <div id="profile-dropdown"
+                                style="display: none; position: absolute; top: 50px; right: 0; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 150px; z-index: 1001; padding: 10px; border: 1px solid #eee;">
+                                <button onclick="Auth.logout()" class="btn-ghost"
+                                    style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; font-size: 0.85rem; border: none; color: #ef4444;">
+                                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main style="padding: 30px 40px;">
+                <!-- Dashboard View -->
+                <div id="dash-view" class="view">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <div>
+                            <h2 style="font-size: 1.8rem; margin-bottom: 5px;">Dashboard</h2>
+                            <p style="font-size: 0.9rem; color: var(--sage);">Welcome back, here's what's happening
+                                today.</p>
+                        </div>
+                        <button class="btn-sage desktop-only"
+                            style="width: auto; padding: 12px 25px; font-size: 0.9rem;">
+                            <i class="fas fa-plus" style="margin-right: 8px;"></i> Create Report
+                        </button>
+                    </div>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px;">
+                        <div class="stat-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                                <div
+                                    style="width: 45px; height: 45px; border-radius: 12px; background: rgba(107, 142, 107, 0.1); color: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <span
+                                    style="font-size: 0.75rem; font-weight: 700; color: #16a34a; background: #f0fdf4; padding: 4px 10px; border-radius: 50px;">↑
+                                    +25%</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Total Revenue</p>
+                            <h2 id="total-rev">$0.00</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                                <div
+                                    style="width: 45px; height: 45px; border-radius: 12px; background: rgba(85, 107, 47, 0.1); color: var(--olive); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <span
+                                    style="font-size: 0.75rem; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 10px; border-radius: 50px;">+12
+                                    today</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Total Orders</p>
+                            <h2 id="total-orders">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                                <div
+                                    style="width: 45px; height: 45px; border-radius: 12px; background: rgba(139, 94, 60, 0.1); color: var(--warm-brown); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <span
+                                    style="font-size: 0.75rem; font-weight: 700; color: #ea580c; background: #fff7ed; padding: 4px 10px; border-radius: 50px;">Urgent</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Pending Orders
+                            </p>
+                            <h2 id="pending-orders">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                                <div
+                                    style="width: 45px; height: 45px; border-radius: 12px; background: rgba(107, 142, 107, 0.1); color: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span
+                                    style="font-size: 0.75rem; font-weight: 700; color: #16a34a; background: #f0fdf4; padding: 4px 10px; border-radius: 50px;">4.9
+                                    Avg</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Customer Reviews
+                            </p>
+                            <h2 id="customer-reviews">1.2k</h2>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-bottom: 40px;">
+                        <h3 style="margin-bottom: 25px; font-size: 1.1rem;">Recent Orders</h3>
+                        <div id="admin-orders-list">
+                            <!-- Polled data will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders View -->
+                <div id="orders-view" class="view" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h2 style="font-size: 1.8rem;">Order Management</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-ghost"><i class="fas fa-filter"></i> Filter</button>
+                            <button class="btn-ghost"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                    </div>
+                    <div id="full-orders-list"></div>
+                </div>
+
+                <!-- Reviews View -->
+                <div id="reviews-view" class="view" style="display: none;">
+                    <h2 style="margin-bottom: 30px;">Customer Reviews</h2>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                        <!-- Review cards will be injected here if available -->
+                        <div class="stat-card">
+                            <div style="display: flex; gap: 4px; color: #ffa502; margin-bottom: 10px;">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p
+                                style="font-size: 0.9rem; font-style: italic; color: var(--warm-brown); margin-bottom: 15px;">
+                                "The avocado toast was absolutely fresh and amazing! Best café vibe ever."</p>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div
+                                    style="width: 30px; height: 30px; border-radius: 50%; background: var(--beige); color: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700;">
+                                    JD</div>
+                                <span style="font-size: 0.8rem; font-weight: 600;">John Doe</span>
+                                <span style="font-size: 0.7rem; color: #aaa; margin-left: auto;">2h ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="settings-view" class="view" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h2 style="font-size: 1.8rem;">General Settings</h2>
+                        <button onclick="saveAdminSettings()" class="btn-sage" style="width: auto; padding: 12px 25px;">
+                            <i class="fas fa-save" style="margin-right: 8px;"></i> Save Changes
+                        </button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                        <div
+                            style="background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                            <h3 style="margin-bottom: 25px; font-size: 1.1rem; color: var(--warm-brown);">Restaurant
+                                Identity</h3>
+                            <div class="organic-input-group" style="margin-bottom: 20px;">
+                                <label>Restaurant Name</label>
+                                <input type="text" id="setting-res-name" value="Modern Organic Café">
+                            </div>
+                            <div class="organic-input-group" style="margin-bottom: 20px;">
+                                <label>Contact Email</label>
+                                <input type="email" id="setting-res-email" value="hello@organiccafe.com">
+                            </div>
+                            <div class="organic-input-group">
+                                <label>Phone Number</label>
+                                <input type="text" id="setting-res-phone" value="+1 (555) 123-4567">
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                            <h3 style="margin-bottom: 25px; font-size: 1.1rem; color: var(--warm-brown);">Appearance &
+                                Layout</h3>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                                <span>Default Dark Mode</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-dark-mode">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                                <span>Enable Notifications</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-notifications" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Order Alert Sound</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="setting-alert-sound" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers View -->
+                <div id="customers-view" class="view" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h2 style="font-size: 1.8rem;">Customer Management</h2>
+                        <button class="btn-ghost"><i class="fas fa-user-plus"></i> Add Customer</button>
+                    </div>
+                    <div
+                        style="background: white; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+                        <div id="admin-customers-list">
+                            <!-- Customer data will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu View -->
+                <div id="menu-view" class="view" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                        <h2 style="font-size: 1.8rem;">Menu Management</h2>
+                        <button onclick="MenuManager.seed()" class="btn-ghost"
+                            style="border-color: var(--sage); color: var(--sage);">
+                            <i class="fas fa-seedling"></i> Seed Healthy Menu
+                        </button>
+                    </div>
+
+                    <div
+                        style="background: white; border-radius: 20px; padding: 30px; border: 1px solid rgba(139, 94, 60, 0.1); margin-bottom: 40px;">
+                        <h3 style="margin-bottom: 25px; font-size: 1.1rem;">Add New Organic Item</h3>
+                        <form id="addFoodForm" onsubmit="event.preventDefault(); handleAddFood();"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                            <div class="organic-input-group">
+                                <label for="food-name">Item Name</label>
+                                <input type="text" id="food-name" placeholder="e.g., Avocado Toast" required>
+                            </div>
+                            <div class="organic-input-group">
+                                <label for="food-price">Price ($)</label>
+                                <input type="number" id="food-price" step="0.01" placeholder="9.99" required>
+                            </div>
+                            <div class="organic-input-group">
+                                <label for="food-category">Category</label>
+                                <select id="food-category"
+                                    style="width: 100%; padding: 14px 18px; border-radius: 12px; border: 1.5px solid #e8e8e8; outline: none; background: white; font-family: inherit;">
+                                    <option value="Salads">Salads</option>
+                                    <option value="Bowls">Bowls</option>
+                                    <option value="Smoothies">Smoothies</option>
+                                    <option value="Toast">Toast</option>
+                                    <option value="Coffee">Coffee</option>
+                                </select>
+                            </div>
+                            <div class="organic-input-group">
+                                <label for="food-desc">Description</label>
+                                <input type="text" id="food-desc" placeholder="Freshly sliced avocado..." required>
+                            </div>
+                            <button type="submit" class="btn-sage"
+                                style="grid-column: 1 / -1; margin: 0; padding: 14px;">Add to Menu ✨</button>
+                        </form>
+                    </div>
+
+                    <div id="admin-food-list"
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px;">
+                        <!-- Food items will be injected here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Floating Add Button for Mobile -->
+    <button class="mobile-only"
+        style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: var(--sage); color: white; border: none; font-size: 1.5rem; box-shadow: 0 10px 25px var(--sage-glow); z-index: 999;"
+        onclick="switchAdminTab('menu')">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+            const target = document.getElementById(`${tab}-view`);
+            if (target) {
+                target.style.display = 'block';
+                // Close sidebar on mobile after clicking
+                if (window.innerWidth <= 1024) {
+                    toggleSidebar();
+                }
+            }
+
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            const activeNavs = document.querySelectorAll(`[onclick="switchAdminTab('${tab}')"]`);
+            activeNavs.forEach(n => n.classList.add('active'));
+
+            if (tab === 'dash' || tab === 'orders') renderAdminOrders();
+            if (tab === 'menu') renderAdminFood();
+            if (tab === 'customers') renderAdminCustomers();
+        }
+
+        async function renderAdminCustomers() {
+            const list = document.getElementById('admin-customers-list');
+            if (!list) return;
+
+            UI.toast('Fetching customer insights... 🌿');
+
+            try {
+                const [users, orders] = await Promise.all([
+                    API.call('getUsers', {}),
+                    API.getOrders()
+                ]);
+
+                if (!Array.isArray(users)) {
+                    list.innerHTML = '<p style="text-align:center; color:#a4b0be; padding: 40px;">No customers found or API error.</p>';
+                    return;
+                }
+
+                // Correlate users with orders
+                const customerData = users.map(user => {
+                    const userOrders = orders.filter(o => (o.user || o.Email) === user.email);
+                    const totalSpend = userOrders.reduce((sum, o) => sum + parseFloat(o["Total Amount"] || o.total || 0), 0);
+                    return {
+                        ...user,
+                        orderCount: userOrders.length,
+                        totalSpend: totalSpend,
+                        latestOrder: userOrders.length > 0 ? userOrders[userOrders.length - 1].date || userOrders[userOrders.length - 1].Date : 'No orders yet'
+                    };
+                });
+
+                let html = `
+                    <table class="organic-table desktop-only">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Orders</th>
+                                <th>Total Spend</th>
+                                <th>Latest Activity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                customerData.forEach(c => {
+                    html += `
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items:center; gap: 10px;">
+                                    <div style="width: 35px; height: 35px; border-radius: 50%; background: var(--beige); color: var(--sage); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">
+                                        ${(c.name || 'U').charAt(0).toUpperCase()}
+                                    </div>
+                                    <span style="font-weight: 600;">${c.name || 'Anonymous'}</span>
+                                </div>
+                            </td>
+                            <td style="color: #666; font-size: 0.85rem;">${c.email}</td>
+                            <td style="font-weight: 700;">${c.orderCount}</td>
+                            <td style="font-weight: 700; color: var(--sage);">$${c.totalSpend.toFixed(2)}</td>
+                            <td style="font-size: 0.75rem; color: #999;">${c.latestOrder}</td>
+                            <td>
+                                <button class="btn-ghost" title="View History"><i class="fas fa-history"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += '</tbody></table>';
+
+                // Mobile Card View
+                html += '<div class="mobile-only" style="display: flex; flex-direction: column; gap: 15px;">';
+                customerData.forEach(c => {
+                    html += `
+                        <div class="stat-card" style="padding: 20px;">
+                            <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 15px;">
+                                <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--sage); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                                    ${(c.name || 'U').charAt(0).toUpperCase()}
+                                </div>
+                                <div>
+                                    <p style="font-weight: 700; color: var(--warm-brown);">${c.name || 'Anonymous'}</p>
+                                    <p style="font-size: 0.8rem; color: #888;">${c.email}</p>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--off-white); padding: 12px; border-radius: 12px;">
+                                <div>
+                                    <p style="font-size: 0.7rem; color: #aaa; text-transform: uppercase;">Orders</p>
+                                    <p style="font-weight: 700;">${c.orderCount}</p>
+                                </div>
+                                <div>
+                                    <p style="font-size: 0.7rem; color: #aaa; text-transform: uppercase;">Spend</p>
+                                    <p style="font-weight: 700; color: var(--sage);">$${c.totalSpend.toFixed(2)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+
+                list.innerHTML = html;
+            } catch (error) {
+                console.error("Error rendering customers:", error);
+                list.innerHTML = '<p style="text-align:center; color:#ff4757; padding: 40px;">Error loading customer data.</p>';
+            }
+        }
+
+        function renderAdminFood() {
+            const list = document.getElementById('admin-food-list');
+            if (!list) return;
+            const foods = DB.get(CONFIG.FOOD_KEY);
+            list.innerHTML = foods.map(f => `
+                <div class="food-card animate-fade">
+                    <img src="${f.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400'}" style="height: 160px; border-bottom: 1px solid #eee;">
+                    <div class="food-content" style="padding: 20px;">
+                        <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--warm-brown);">${f.name}</h4>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <span style="font-weight: 800; color: var(--sage); font-size: 1.1rem;">$${parseFloat(f.price).toFixed(2)}</span>
+                            <button onclick="MenuManager.delete('${f.id}')" class="btn-ghost" style="padding: 6px 12px; border-color: #fecaca; color: #ef4444; font-size: 0.75rem;">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function handleAddFood() {
+            const foodData = {
+                id: 'F' + Date.now(),
+                name: document.getElementById('food-name').value,
+                price: parseFloat(document.getElementById('food-price').value),
+                category: document.getElementById('food-category').value,
+                desc: document.getElementById('food-desc').value
+            };
+            await MenuManager.add(foodData);
+            document.getElementById('addFoodForm').reset();
+            await API.getFood();
+            renderAdminFood();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAdminOrders();
+            setInterval(renderAdminOrders, 10000);
+        });
+    </script>
+</body>
+
+</html>
